@@ -1,0 +1,184 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --skin-bg: #0b101b;
+    --skin-header-bg: #101726;
+    --skin-panel-bg: #141d2e;
+    --skin-subpanel-bg: #0d1320;
+    --skin-border: #26324a;
+    --skin-text: #f1f5f9;
+    --skin-muted: #94a3b8;
+    --skin-accent: #38bdf8;
+    --skin-accent-contrast: #051423;
+    --skin-accent-soft: rgba(56, 189, 248, 0.14);
+    --skin-panel-shadow: none;
+    --skin-btn-shadow: none;
+  }
+
+  html {
+    font-size: clamp(12.5px, 0.16vw + 10.5px, 13.5px);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    letter-spacing: 0.006em;
+    overflow-x: hidden;
+    background-color: var(--skin-bg);
+    color: var(--skin-text);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-weight: 400;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+
+  input[type="range"] {
+    accent-color: #38bdf8;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #334155 transparent;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  select option,
+  select optgroup {
+    background-color: #131b2b;
+    color: #f1f5f9;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.skin-canvas {
+  background-color: var(--skin-bg);
+  color: var(--skin-text);
+}
+
+.skin-header {
+  background-color: var(--skin-header-bg);
+  border-color: var(--skin-border);
+  box-shadow: var(--skin-panel-shadow);
+}
+
+.skin-toolbar {
+  background: var(--skin-panel-bg);
+  border-color: var(--skin-border);
+}
+
+.skin-panel {
+  background: var(--skin-panel-bg);
+  border-color: var(--skin-border);
+  box-shadow: var(--skin-panel-shadow);
+  color: var(--skin-text);
+}
+
+.skin-subpanel {
+  background-color: var(--skin-subpanel-bg);
+  border-color: var(--skin-border);
+}
+
+.skin-accent-text {
+  color: var(--skin-accent);
+}
+
+.skin-accent-bg {
+  background-color: var(--skin-accent);
+  color: var(--skin-accent-contrast);
+}
+
+.skin-nav-active {
+  border-bottom-color: var(--skin-accent);
+}
+
+.skin-3d .skin-panel {
+  border-radius: 0.75rem;
+  transform: translateZ(0);
+}
+
+.skin-3d button {
+  box-shadow: var(--skin-btn-shadow);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms ease, background-color 150ms ease;
+}
+
+.skin-3d button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.skin-3d [data-testid="roi-canvas-stage"] {
+  border-width: 2px;
+  border-color: var(--skin-border);
+  box-shadow:
+    0 22px 42px -18px rgba(0, 0, 0, 0.72),
+    0 4px 12px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+@keyframes keyscore-ticker-left {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes keyscore-ticker-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes keyscore-credit-roll {
+  0% {
+    transform: translate3d(0, 100%, 0);
+  }
+  100% {
+    transform: translate3d(0, -105%, 0);
+  }
+}
+
+.keyscore-ticker-track {
+  display: inline-flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.keyscore-credit-track {
+  will-change: transform;
+}
+
